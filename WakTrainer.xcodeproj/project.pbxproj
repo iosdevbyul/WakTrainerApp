@@ -1687,7 +1687,7 @@
 			repositoryURL = "https://github.com/iosdevbyul/WakTrainerFeatureWorkout";
 			requirement = {
 				kind = revision;
-				revision = ba8542dfeda1c530514095b3fc69ffc1d6442466;
+				revision = 27c055f37ba63eedd8cde9b528a0a10c77375383;
 			};
 		};
 		A30000000000000000000002 /* XCRemoteSwiftPackageReference "UserProfileFeature" */ = {
