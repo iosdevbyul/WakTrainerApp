@@ -30,6 +30,9 @@ jobs:
       - name: Validate Live Activity branding configuration
         run: python3 scripts/validate-live-activity-branding.py
 
+      - name: Test DeviceTest LAN configuration generator
+        run: python3 -m unittest discover -s scripts -p test_device_test_info.py -v
+
       - name: Resolve Swift packages
         run: |
           xcodebuild \

@@ -732,6 +732,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = E40000000000000000000005 /* Build configuration list for PBXNativeTarget "WakTrainerDeviceTest" */;
 			buildPhases = (
+				E40000000000000000000019 /* Generate DeviceTest LAN Info.plist */,
 				E40000000000000000000011 /* Sources */,
 				E40000000000000000000012 /* Frameworks */,
 				E40000000000000000000013 /* Resources */,
@@ -911,6 +912,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		E40000000000000000000019 /* Generate DeviceTest LAN Info.plist */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/generate-device-test-info.py",
+				"$(SRCROOT)/Config/DeviceTest-Info.plist",
+			);
+			name = "Generate DeviceTest LAN Info.plist";
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/WakTrainerDeviceTest-Info.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\n/usr/bin/python3 \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_INPUT_FILE_1\" \"$SCRIPT_OUTPUT_FILE_0\" \"$PLATFORM_NAME\" \"${WAKTRAINER_DEVICE_TEST_HOST:-}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		1C7B08BC301CF6B10085A763 /* Sources */ = {
@@ -1468,7 +1490,7 @@
 				DEVELOPMENT_TEAM = NXY923MCN7;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Config/DeviceTest-Info.plist";
+				INFOPLIST_FILE = "$(DERIVED_FILE_DIR)/WakTrainerDeviceTest-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = WakTrainerDeviceTest;
 				INFOPLIST_KEY_NSMotionUsageDescription = "WakTrainer records step counts from motion sensors separately from HealthKit during workouts.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "WakTrainer reads heart rate, steps, active energy, and distance to create workout reports.";
@@ -1512,7 +1534,7 @@
 				DEVELOPMENT_TEAM = NXY923MCN7;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Config/DeviceTest-Info.plist";
+				INFOPLIST_FILE = "$(DERIVED_FILE_DIR)/WakTrainerDeviceTest-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = WakTrainerDeviceTest;
 				INFOPLIST_KEY_NSMotionUsageDescription = "WakTrainer records step counts from motion sensors separately from HealthKit during workouts.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "WakTrainer reads heart rate, steps, active energy, and distance to create workout reports.";
