@@ -9,10 +9,7 @@
             <array><string>waktrainer-device-test</string></array>
         </dict>
     </array>
-    <key>API_BASE_URL</key>
-    <string>http://192.168.1.100:8080</string>
-    <key>WORKOUT_API_BASE_URL</key>
-    <string>http://192.168.1.100:8081</string>
+    <!-- The DeviceTest build phase generates both endpoint keys in derived files. -->
     <key>NSLocalNetworkUsageDescription</key>
     <string>Connect to the development servers on your local network for authentication and workout synchronization.</string>
     <key>NSAppTransportSecurity</key>
